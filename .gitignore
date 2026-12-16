@@ -2,3 +2,5 @@ node_modules/
 .cache/
 artifacts/embeddings/
 *.tmp
+.vercel
+.env*
