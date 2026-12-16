@@ -1,0 +1,2468 @@
+{
+  "generated_at": "2026-12-15T09:03:32.357Z",
+  "dataset": {
+    "total": 90,
+    "positives": 14,
+    "negatives": 76,
+    "base_rate": 0.15555555555555556,
+    "by_category": {
+      "Academic": 2,
+      "Administration": 8,
+      "Transportation": 2,
+      "IT infrastructure": 1,
+      "Financial": 1
+    },
+    "by_confidence": {
+      "high": 82,
+      "low": 4,
+      "medium": 4
+    },
+    "by_prior_status": {
+      "uncertain": 71,
+      "likely_problem": 19
+    },
+    "needs_review": 5,
+    "text_sha256": "d4253f48c7f092a2f3546527662ddbfaf782ba68e4da6f5dbfbb224e77a96c0b"
+  },
+  "config": {
+    "repeats": 10,
+    "folds": 5,
+    "binary_selected": {
+      "name": "word-tfidf-logreg",
+      "feature_mode": "word",
+      "min_df": 2,
+      "l2": 0.0001,
+      "class_weighted": true,
+      "iterations": 700,
+      "learning_rate": 0.05
+    },
+    "category_selected": {
+      "name": "word-tfidf-softmax",
+      "feature_mode": "word",
+      "min_df": 1,
+      "max_features": 3000,
+      "l2": 0.03,
+      "iterations": 700,
+      "learning_rate": 0.05
+    },
+    "classes": [
+      "Academic",
+      "Administration",
+      "Financial",
+      "IT infrastructure",
+      "Transportation"
+    ],
+    "embedding_model": "Xenova/paraphrase-multilingual-MiniLM-L12-v2"
+  },
+  "binary": {
+    "models": {
+      "word-tfidf-logreg": {
+        "summary": {
+          "accuracy": {
+            "mean": 0.8778,
+            "std": 0.0131
+          },
+          "balanced_accuracy": {
+            "mean": 0.6712,
+            "std": 0.0324
+          },
+          "precision": {
+            "mean": 0.7024,
+            "std": 0.0795
+          },
+          "recall": {
+            "mean": 0.3714,
+            "std": 0.0623
+          },
+          "specificity": {
+            "mean": 0.9711,
+            "std": 0.0079
+          },
+          "f1": {
+            "mean": 0.4842,
+            "std": 0.0672
+          },
+          "roc_auc": {
+            "mean": 0.917,
+            "std": 0.0157
+          },
+          "average_precision": {
+            "mean": 0.6949,
+            "std": 0.0537
+          }
+        }
+      },
+      "word-char-tfidf-logreg": {
+        "summary": {
+          "accuracy": {
+            "mean": 0.8856,
+            "std": 0.0122
+          },
+          "balanced_accuracy": {
+            "mean": 0.6496,
+            "std": 0.0317
+          },
+          "precision": {
+            "mean": 0.8967,
+            "std": 0.1301
+          },
+          "recall": {
+            "mean": 0.3071,
+            "std": 0.0643
+          },
+          "specificity": {
+            "mean": 0.9921,
+            "std": 0.0105
+          },
+          "f1": {
+            "mean": 0.4521,
+            "std": 0.0728
+          },
+          "roc_auc": {
+            "mean": 0.8885,
+            "std": 0.0163
+          },
+          "average_precision": {
+            "mean": 0.6678,
+            "std": 0.054
+          }
+        }
+      },
+      "embedding-knn": {
+        "summary": {
+          "accuracy": {
+            "mean": 0.8367,
+            "std": 0.0149
+          },
+          "balanced_accuracy": {
+            "mean": 0.5799,
+            "std": 0.0274
+          },
+          "precision": {
+            "mean": 0.4562,
+            "std": 0.0858
+          },
+          "recall": {
+            "mean": 0.2071,
+            "std": 0.0593
+          },
+          "specificity": {
+            "mean": 0.9526,
+            "std": 0.0188
+          },
+          "f1": {
+            "mean": 0.2801,
+            "std": 0.0605
+          },
+          "roc_auc": {
+            "mean": 0.6792,
+            "std": 0.0281
+          },
+          "average_precision": {
+            "mean": 0.4071,
+            "std": 0.0561
+          }
+        }
+      },
+      "embedding-logreg": {
+        "summary": {
+          "accuracy": {
+            "mean": 0.8022,
+            "std": 0.0237
+          },
+          "balanced_accuracy": {
+            "mean": 0.6556,
+            "std": 0.0442
+          },
+          "precision": {
+            "mean": 0.3845,
+            "std": 0.0679
+          },
+          "recall": {
+            "mean": 0.4429,
+            "std": 0.0833
+          },
+          "specificity": {
+            "mean": 0.8684,
+            "std": 0.022
+          },
+          "f1": {
+            "mean": 0.4099,
+            "std": 0.0683
+          },
+          "roc_auc": {
+            "mean": 0.7077,
+            "std": 0.0278
+          },
+          "average_precision": {
+            "mean": 0.4395,
+            "std": 0.053
+          }
+        }
+      },
+      "hybrid-word0.8-embed0.2": {
+        "summary": {
+          "accuracy": {
+            "mean": 0.8933,
+            "std": 0.0159
+          },
+          "balanced_accuracy": {
+            "mean": 0.7038,
+            "std": 0.0405
+          },
+          "precision": {
+            "mean": 0.7897,
+            "std": 0.0859
+          },
+          "recall": {
+            "mean": 0.4286,
+            "std": 0.0782
+          },
+          "specificity": {
+            "mean": 0.9789,
+            "std": 0.0087
+          },
+          "f1": {
+            "mean": 0.5528,
+            "std": 0.0791
+          },
+          "roc_auc": {
+            "mean": 0.888,
+            "std": 0.0207
+          },
+          "average_precision": {
+            "mean": 0.6625,
+            "std": 0.0553
+          }
+        }
+      }
+    },
+    "priors": {
+      "keyword": {
+        "tp": 2,
+        "fp": 9,
+        "tn": 67,
+        "fn": 12,
+        "precision": 0.182,
+        "recall": 0.143,
+        "f1": 0.16
+      },
+      "semantic": {
+        "tp": 4,
+        "fp": 15,
+        "tn": 61,
+        "fn": 10,
+        "precision": 0.211,
+        "recall": 0.286,
+        "f1": 0.242
+      }
+    }
+  },
+  "threshold_sweep_selected": [
+    {
+      "threshold": 0.05,
+      "tp": 14,
+      "fp": 24,
+      "tn": 52,
+      "fn": 0,
+      "precision": 0.368,
+      "recall": 1,
+      "f1": 0.538
+    },
+    {
+      "threshold": 0.1,
+      "tp": 13,
+      "fp": 17,
+      "tn": 59,
+      "fn": 1,
+      "precision": 0.433,
+      "recall": 0.929,
+      "f1": 0.591
+    },
+    {
+      "threshold": 0.15,
+      "tp": 12,
+      "fp": 11,
+      "tn": 65,
+      "fn": 2,
+      "precision": 0.522,
+      "recall": 0.857,
+      "f1": 0.649
+    },
+    {
+      "threshold": 0.2,
+      "tp": 9,
+      "fp": 9,
+      "tn": 67,
+      "fn": 5,
+      "precision": 0.5,
+      "recall": 0.643,
+      "f1": 0.563
+    },
+    {
+      "threshold": 0.25,
+      "tp": 9,
+      "fp": 5,
+      "tn": 71,
+      "fn": 5,
+      "precision": 0.643,
+      "recall": 0.643,
+      "f1": 0.643
+    },
+    {
+      "threshold": 0.3,
+      "tp": 7,
+      "fp": 4,
+      "tn": 72,
+      "fn": 7,
+      "precision": 0.636,
+      "recall": 0.5,
+      "f1": 0.56
+    },
+    {
+      "threshold": 0.35,
+      "tp": 7,
+      "fp": 2,
+      "tn": 74,
+      "fn": 7,
+      "precision": 0.778,
+      "recall": 0.5,
+      "f1": 0.609
+    },
+    {
+      "threshold": 0.4,
+      "tp": 7,
+      "fp": 2,
+      "tn": 74,
+      "fn": 7,
+      "precision": 0.778,
+      "recall": 0.5,
+      "f1": 0.609
+    },
+    {
+      "threshold": 0.45,
+      "tp": 6,
+      "fp": 2,
+      "tn": 74,
+      "fn": 8,
+      "precision": 0.75,
+      "recall": 0.429,
+      "f1": 0.545
+    },
+    {
+      "threshold": 0.5,
+      "tp": 5,
+      "fp": 2,
+      "tn": 74,
+      "fn": 9,
+      "precision": 0.714,
+      "recall": 0.357,
+      "f1": 0.476
+    },
+    {
+      "threshold": 0.55,
+      "tp": 5,
+      "fp": 2,
+      "tn": 74,
+      "fn": 9,
+      "precision": 0.714,
+      "recall": 0.357,
+      "f1": 0.476
+    },
+    {
+      "threshold": 0.6,
+      "tp": 5,
+      "fp": 1,
+      "tn": 75,
+      "fn": 9,
+      "precision": 0.833,
+      "recall": 0.357,
+      "f1": 0.5
+    },
+    {
+      "threshold": 0.65,
+      "tp": 4,
+      "fp": 1,
+      "tn": 75,
+      "fn": 10,
+      "precision": 0.8,
+      "recall": 0.286,
+      "f1": 0.421
+    },
+    {
+      "threshold": 0.7,
+      "tp": 3,
+      "fp": 0,
+      "tn": 76,
+      "fn": 11,
+      "precision": 1,
+      "recall": 0.214,
+      "f1": 0.353
+    },
+    {
+      "threshold": 0.75,
+      "tp": 3,
+      "fp": 0,
+      "tn": 76,
+      "fn": 11,
+      "precision": 1,
+      "recall": 0.214,
+      "f1": 0.353
+    }
+  ],
+  "category": {
+    "method": "leave-one-out on 14 grievance posts",
+    "class_support": {
+      "Academic": 2,
+      "Administration": 8,
+      "Financial": 1,
+      "IT infrastructure": 1,
+      "Transportation": 2
+    },
+    "models": {
+      "majority-class": {
+        "prediction": "Administration",
+        "metrics": {
+          "accuracy": 0.5714285714285714,
+          "macro_f1": 0.14545454545454545,
+          "per_class": [
+            {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "support": 2
+            },
+            {
+              "precision": 0.5714285714285714,
+              "recall": 1,
+              "f1": 0.7272727272727273,
+              "support": 8
+            },
+            {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "support": 1
+            },
+            {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "support": 1
+            },
+            {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "support": 2
+            }
+          ],
+          "confusion": [
+            [
+              0,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              8,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "tfidf-softmax": {
+        "metrics": {
+          "accuracy": 0.5714285714285714,
+          "macro_f1": 0.14545454545454545,
+          "per_class": [
+            {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "support": 2
+            },
+            {
+              "precision": 0.5714285714285714,
+              "recall": 1,
+              "f1": 0.7272727272727273,
+              "support": 8
+            },
+            {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "support": 1
+            },
+            {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "support": 1
+            },
+            {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "support": 2
+            }
+          ],
+          "confusion": [
+            [
+              0,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              8,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "predictions": [
+          {
+            "index": 2,
+            "id": "fe09c89fa3ea372e124d50b6f11d7bf0b953eddf40040a06774c4f296ce25d95",
+            "true": "Academic",
+            "predicted": "Administration",
+            "probability": 0.61
+          },
+          {
+            "index": 14,
+            "id": "2487ea34e1f58230980caa8f31f4ce079549b42ce846d77dc40564abd4b5b567",
+            "true": "Administration",
+            "predicted": "Administration",
+            "probability": 0.633
+          },
+          {
+            "index": 31,
+            "id": "628f3c555d8aca3b6096362c8493097371fe52ad38bd24752bd4af041ee7825f",
+            "true": "Transportation",
+            "predicted": "Administration",
+            "probability": 0.692
+          },
+          {
+            "index": 41,
+            "id": "fdb778a302427f68736fab8d4c9e4589c2d49db9c160008e2771c533203dd78b",
+            "true": "Transportation",
+            "predicted": "Administration",
+            "probability": 0.692
+          },
+          {
+            "index": 54,
+            "id": "e3f258693e49f745a90277e07850041229c080d27351eccbc035dd4c99d1bffa",
+            "true": "IT infrastructure",
+            "predicted": "Administration",
+            "probability": 0.625
+          },
+          {
+            "index": 62,
+            "id": "f053243896afdd49fb95203a46f2be7889d5d8484ad07ea4c26f0f77d6ad8096",
+            "true": "Administration",
+            "predicted": "Administration",
+            "probability": 0.627
+          },
+          {
+            "index": 64,
+            "id": "d7cde5746ea86e468185b686aec3e70656617b93669a3d28a7fb0d2a74ab5b5f",
+            "true": "Administration",
+            "predicted": "Administration",
+            "probability": 0.56
+          },
+          {
+            "index": 65,
+            "id": "11ca1fb487092e3d383607260d053add969820cfe36228dc521f0a5d7b79743c",
+            "true": "Administration",
+            "predicted": "Administration",
+            "probability": 0.602
+          },
+          {
+            "index": 68,
+            "id": "1e5adf683d83770c914151abbe3196c5b35dfb722d04d469d14f9fd285efc7a0",
+            "true": "Administration",
+            "predicted": "Administration",
+            "probability": 0.609
+          },
+          {
+            "index": 71,
+            "id": "e6fa833e5a6d35572604e5b29b4726a362698ddb0cbbcae5eddc00cfc9f4070c",
+            "true": "Administration",
+            "predicted": "Administration",
+            "probability": 0.616
+          },
+          {
+            "index": 77,
+            "id": "d408cd49685892fe36e63fd29b8da892b9bb8c29f7cb07f8f0054338d7e30f04",
+            "true": "Administration",
+            "predicted": "Administration",
+            "probability": 0.639
+          },
+          {
+            "index": 80,
+            "id": "2e1f4a0147b7845a0c977fb55088eb9c1ad7b8f9be46e8f949146888bd63400a",
+            "true": "Administration",
+            "predicted": "Administration",
+            "probability": 0.582
+          },
+          {
+            "index": 82,
+            "id": "4aa4cd9b47c86bf41ebb1d8bce3b2454f492478f5f7b4126cb6c6ca2a80909c9",
+            "true": "Financial",
+            "predicted": "Administration",
+            "probability": 0.585
+          },
+          {
+            "index": 83,
+            "id": "f99c1930c68d82434ac5a696d2b387f4b72a0086bcb646e606d9107c6fd90bdb",
+            "true": "Academic",
+            "predicted": "Administration",
+            "probability": 0.686
+          }
+        ]
+      },
+      "embedding-softmax": {
+        "metrics": {
+          "accuracy": 0.5714285714285714,
+          "macro_f1": 0.14545454545454545,
+          "per_class": [
+            {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "support": 2
+            },
+            {
+              "precision": 0.5714285714285714,
+              "recall": 1,
+              "f1": 0.7272727272727273,
+              "support": 8
+            },
+            {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "support": 1
+            },
+            {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "support": 1
+            },
+            {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "support": 2
+            }
+          ],
+          "confusion": [
+            [
+              0,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              8,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "predictions": [
+          {
+            "index": 2,
+            "id": "fe09c89fa3ea372e124d50b6f11d7bf0b953eddf40040a06774c4f296ce25d95",
+            "true": "Academic",
+            "predicted": "Administration",
+            "probability": 0.613
+          },
+          {
+            "index": 14,
+            "id": "2487ea34e1f58230980caa8f31f4ce079549b42ce846d77dc40564abd4b5b567",
+            "true": "Administration",
+            "predicted": "Administration",
+            "probability": 0.618
+          },
+          {
+            "index": 31,
+            "id": "628f3c555d8aca3b6096362c8493097371fe52ad38bd24752bd4af041ee7825f",
+            "true": "Transportation",
+            "predicted": "Administration",
+            "probability": 0.715
+          },
+          {
+            "index": 41,
+            "id": "fdb778a302427f68736fab8d4c9e4589c2d49db9c160008e2771c533203dd78b",
+            "true": "Transportation",
+            "predicted": "Administration",
+            "probability": 0.882
+          },
+          {
+            "index": 54,
+            "id": "e3f258693e49f745a90277e07850041229c080d27351eccbc035dd4c99d1bffa",
+            "true": "IT infrastructure",
+            "predicted": "Administration",
+            "probability": 0.499
+          },
+          {
+            "index": 62,
+            "id": "f053243896afdd49fb95203a46f2be7889d5d8484ad07ea4c26f0f77d6ad8096",
+            "true": "Administration",
+            "predicted": "Administration",
+            "probability": 0.599
+          },
+          {
+            "index": 64,
+            "id": "d7cde5746ea86e468185b686aec3e70656617b93669a3d28a7fb0d2a74ab5b5f",
+            "true": "Administration",
+            "predicted": "Administration",
+            "probability": 0.705
+          },
+          {
+            "index": 65,
+            "id": "11ca1fb487092e3d383607260d053add969820cfe36228dc521f0a5d7b79743c",
+            "true": "Administration",
+            "predicted": "Administration",
+            "probability": 0.35
+          },
+          {
+            "index": 68,
+            "id": "1e5adf683d83770c914151abbe3196c5b35dfb722d04d469d14f9fd285efc7a0",
+            "true": "Administration",
+            "predicted": "Administration",
+            "probability": 0.45
+          },
+          {
+            "index": 71,
+            "id": "e6fa833e5a6d35572604e5b29b4726a362698ddb0cbbcae5eddc00cfc9f4070c",
+            "true": "Administration",
+            "predicted": "Administration",
+            "probability": 0.624
+          },
+          {
+            "index": 77,
+            "id": "d408cd49685892fe36e63fd29b8da892b9bb8c29f7cb07f8f0054338d7e30f04",
+            "true": "Administration",
+            "predicted": "Administration",
+            "probability": 0.783
+          },
+          {
+            "index": 80,
+            "id": "2e1f4a0147b7845a0c977fb55088eb9c1ad7b8f9be46e8f949146888bd63400a",
+            "true": "Administration",
+            "predicted": "Administration",
+            "probability": 0.795
+          },
+          {
+            "index": 82,
+            "id": "4aa4cd9b47c86bf41ebb1d8bce3b2454f492478f5f7b4126cb6c6ca2a80909c9",
+            "true": "Financial",
+            "predicted": "Administration",
+            "probability": 0.461
+          },
+          {
+            "index": 83,
+            "id": "f99c1930c68d82434ac5a696d2b387f4b72a0086bcb646e606d9107c6fd90bdb",
+            "true": "Academic",
+            "predicted": "Administration",
+            "probability": 0.543
+          }
+        ]
+      },
+      "hybrid-softmax": {
+        "metrics": {
+          "accuracy": 0.5714285714285714,
+          "macro_f1": 0.14545454545454545,
+          "per_class": [
+            {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "support": 2
+            },
+            {
+              "precision": 0.5714285714285714,
+              "recall": 1,
+              "f1": 0.7272727272727273,
+              "support": 8
+            },
+            {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "support": 1
+            },
+            {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "support": 1
+            },
+            {
+              "precision": 0,
+              "recall": 0,
+              "f1": 0,
+              "support": 2
+            }
+          ],
+          "confusion": [
+            [
+              0,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              8,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "predictions": [
+          {
+            "index": 2,
+            "id": "fe09c89fa3ea372e124d50b6f11d7bf0b953eddf40040a06774c4f296ce25d95",
+            "true": "Academic",
+            "predicted": "Administration",
+            "probability": 0.611
+          },
+          {
+            "index": 14,
+            "id": "2487ea34e1f58230980caa8f31f4ce079549b42ce846d77dc40564abd4b5b567",
+            "true": "Administration",
+            "predicted": "Administration",
+            "probability": 0.628
+          },
+          {
+            "index": 31,
+            "id": "628f3c555d8aca3b6096362c8493097371fe52ad38bd24752bd4af041ee7825f",
+            "true": "Transportation",
+            "predicted": "Administration",
+            "probability": 0.699
+          },
+          {
+            "index": 41,
+            "id": "fdb778a302427f68736fab8d4c9e4589c2d49db9c160008e2771c533203dd78b",
+            "true": "Transportation",
+            "predicted": "Administration",
+            "probability": 0.749
+          },
+          {
+            "index": 54,
+            "id": "e3f258693e49f745a90277e07850041229c080d27351eccbc035dd4c99d1bffa",
+            "true": "IT infrastructure",
+            "predicted": "Administration",
+            "probability": 0.587
+          },
+          {
+            "index": 62,
+            "id": "f053243896afdd49fb95203a46f2be7889d5d8484ad07ea4c26f0f77d6ad8096",
+            "true": "Administration",
+            "predicted": "Administration",
+            "probability": 0.619
+          },
+          {
+            "index": 64,
+            "id": "d7cde5746ea86e468185b686aec3e70656617b93669a3d28a7fb0d2a74ab5b5f",
+            "true": "Administration",
+            "predicted": "Administration",
+            "probability": 0.604
+          },
+          {
+            "index": 65,
+            "id": "11ca1fb487092e3d383607260d053add969820cfe36228dc521f0a5d7b79743c",
+            "true": "Administration",
+            "predicted": "Administration",
+            "probability": 0.527
+          },
+          {
+            "index": 68,
+            "id": "1e5adf683d83770c914151abbe3196c5b35dfb722d04d469d14f9fd285efc7a0",
+            "true": "Administration",
+            "predicted": "Administration",
+            "probability": 0.562
+          },
+          {
+            "index": 71,
+            "id": "e6fa833e5a6d35572604e5b29b4726a362698ddb0cbbcae5eddc00cfc9f4070c",
+            "true": "Administration",
+            "predicted": "Administration",
+            "probability": 0.619
+          },
+          {
+            "index": 77,
+            "id": "d408cd49685892fe36e63fd29b8da892b9bb8c29f7cb07f8f0054338d7e30f04",
+            "true": "Administration",
+            "predicted": "Administration",
+            "probability": 0.682
+          },
+          {
+            "index": 80,
+            "id": "2e1f4a0147b7845a0c977fb55088eb9c1ad7b8f9be46e8f949146888bd63400a",
+            "true": "Administration",
+            "predicted": "Administration",
+            "probability": 0.646
+          },
+          {
+            "index": 82,
+            "id": "4aa4cd9b47c86bf41ebb1d8bce3b2454f492478f5f7b4126cb6c6ca2a80909c9",
+            "true": "Financial",
+            "predicted": "Administration",
+            "probability": 0.548
+          },
+          {
+            "index": 83,
+            "id": "f99c1930c68d82434ac5a696d2b387f4b72a0086bcb646e606d9107c6fd90bdb",
+            "true": "Academic",
+            "predicted": "Administration",
+            "probability": 0.643
+          }
+        ]
+      }
+    }
+  },
+  "oof_predictions_selected": [
+    {
+      "index": 1,
+      "id": "a0f6f833a6dc5299c6d15141d3b784c9808565f449eaac84946abf159d575470",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0049,
+      "p_word_char": 0.0079,
+      "p_embedding_logreg": 0.0198,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.0079,
+      "text_preview": "Heartiest congratulations to Dr. Ilias Hossain Sir his appointment as the new Director of CGED!"
+    },
+    {
+      "index": 2,
+      "id": "fe09c89fa3ea372e124d50b6f11d7bf0b953eddf40040a06774c4f296ce25d95",
+      "is_problem": true,
+      "category": "Academic",
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.2776,
+      "p_word_char": 0.1525,
+      "p_embedding_logreg": 0.0518,
+      "p_embedding_knn": 0.2357,
+      "p_hybrid": 0.2324,
+      "text_preview": "আসসালামু আলাইকুম, আমি আউটগোয়িং ছাত্র, TERএ এভাবে দেখাচ্ছে এটার সমাধান জানতে চাই.... شكرا"
+    },
+    {
+      "index": 3,
+      "id": "0bb9363205a3496ce70f7e003dd249c6572faa15af8eb8bd8f2a34c14efe95fc",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.064,
+      "p_word_char": 0.065,
+      "p_embedding_logreg": 0.597,
+      "p_embedding_knn": 0.4356,
+      "p_hybrid": 0.1706,
+      "text_preview": "বিদায় পৃথিবীর চিরায়ত নিয়ম। পুরাতনকে বিদায় জানিয়ে নতুনকে বরণ করে নেওয়ার মধ্য দিয়েই এগিয়ে চলে জ"
+    },
+    {
+      "index": 4,
+      "id": "13f9108d87704d1d8dc3c02ab18959fabfc093c6e76e4d9c32ed54f4aa6a24de",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0069,
+      "p_word_char": 0.0143,
+      "p_embedding_logreg": 0.0215,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.0098,
+      "text_preview": "We’re excited to be part of IIUC Frost Fiesta! Cake Atelier by Fatima be waiting for you at Stall No"
+    },
+    {
+      "index": 5,
+      "id": "164f30d53c1819d99726f15071f7da721c036fd9343906b820f1e6be9b0f6024",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0541,
+      "p_word_char": 0.0512,
+      "p_embedding_logreg": 0.0708,
+      "p_embedding_knn": 0.2513,
+      "p_hybrid": 0.0574,
+      "text_preview": "প্রজন্মের নীরব চিৎকার একটা দেয়ালিকা না, এটা আমাদের রাত জাগা, হাতের লেখা, কাটাকুটি আর ভালোবাসার গল্প"
+    },
+    {
+      "index": 6,
+      "id": "d41ea92d30a5887ce7cec83834603608e8eb3ffc1d5a08c5249c0d4f2d52c1bb",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.046,
+      "p_word_char": 0.0507,
+      "p_embedding_logreg": 0.1966,
+      "p_embedding_knn": 0.1363,
+      "p_hybrid": 0.0761,
+      "text_preview": "আলহামদুলিল্লাহ, আমরা প্রথম! প্রজন্মের নীরব চিৎকার আজ সবার আগে চিৎকার করে উঠলো। একা হলে হয়তো পারতাম "
+    },
+    {
+      "index": 7,
+      "id": "3eab70d21cbe4271ca574f14d5368c3014b864ee113853c8b0fedd7eb3e4a447",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0953,
+      "p_word_char": 0.0705,
+      "p_embedding_logreg": 0.5163,
+      "p_embedding_knn": 0.6007,
+      "p_hybrid": 0.1795,
+      "text_preview": "গতকাল প্রকাশিত ফেসবুক পোস্টে যে ভাইয়ের ছবি সংযুক্ত ছিল, তাঁর সঙ্গে পরবর্তীতে আমাদের যোগাযোগ হয়েছে। আ"
+    },
+    {
+      "index": 8,
+      "id": "9c097317fb68f9d98ef0bb90177a03412732c755f9dc6020a97c3e27e5fadb75",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": true,
+      "prior_semantic": "likely_problem",
+      "p_selected": 0.142,
+      "p_word_char": 0.2242,
+      "p_embedding_logreg": 0.0126,
+      "p_embedding_knn": 0.0169,
+      "p_hybrid": 0.1161,
+      "text_preview": "এই জায়গায় অল্প কিছু টাকা পাওয়া গেছে। ১৫০ টাকার কম। আমার কাছে আছে।যথাযথ প্রমাণ দিয়ে নিয়ে যাইয়েন।"
+    },
+    {
+      "index": 9,
+      "id": "9f5030276b2cedb9f90596bc78ebb6d248395ee5a0f22c93ca243fc7c8fc3195",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "likely_problem",
+      "p_selected": 0.1056,
+      "p_word_char": 0.1625,
+      "p_embedding_logreg": 0.4518,
+      "p_embedding_knn": 0.1773,
+      "p_hybrid": 0.1748,
+      "text_preview": "BUET kia kehta tha? kon ha be tu?"
+    },
+    {
+      "index": 10,
+      "id": "9b9aa774e4db3c00d2d74cc67b586c22518865e3ca53d039f78cbf20fa38449f",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0042,
+      "p_word_char": 0.0053,
+      "p_embedding_logreg": 0.0037,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.0041,
+      "text_preview": "Winter fest 2026 at IIUC (Only for FAZ ) Video collected. See less"
+    },
+    {
+      "index": 11,
+      "id": "93bc06f7591e1ea79095c37562647316b97191ca0e4506092436ec829e84164b",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.006,
+      "p_word_char": 0.0095,
+      "p_embedding_logreg": 0.3836,
+      "p_embedding_knn": 0.217,
+      "p_hybrid": 0.0815,
+      "text_preview": "\"বছরের শেষ ক্লাব মিটিং অনুষ্ঠিত\" আন্তর্জাতিক ইসলামী বিশ্ববিদ্যালয় চট্টগ্রামের (IIUC) সায়েন্সেস অব হ"
+    },
+    {
+      "index": 12,
+      "id": "913457fb9b744511e99381a72e4e6f735c9c35b5059ce10df8094738ffe3f41d",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.004,
+      "p_word_char": 0.0047,
+      "p_embedding_logreg": 0.0047,
+      "p_embedding_knn": 0.0898,
+      "p_hybrid": 0.0042,
+      "text_preview": "“যুক্তির আলোয় সন্ধি, যুক্তিহীন প্রাণ বন্দী” আন্তঃসেমিস্টার বিতর্ক প্রতিযোগিতা–২০২৬ আয়োজনে: IIUC Hadi"
+    },
+    {
+      "index": 13,
+      "id": "da5d533feb21e5037148fe8f7cf10e8ac6e029e7e4e944c7d70dd12753419a34",
+      "is_problem": false,
+      "category": null,
+      "confidence": "low",
+      "needs_review": true,
+      "prior_keyword": false,
+      "prior_semantic": "likely_problem",
+      "p_selected": 0.0494,
+      "p_word_char": 0.0492,
+      "p_embedding_logreg": 0.0271,
+      "p_embedding_knn": 0.1761,
+      "p_hybrid": 0.045,
+      "text_preview": "দুনিয়ার সবচেয়ে বড় চিট"
+    },
+    {
+      "index": 14,
+      "id": "2487ea34e1f58230980caa8f31f4ce079549b42ce846d77dc40564abd4b5b567",
+      "is_problem": true,
+      "category": "Administration",
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.1808,
+      "p_word_char": 0.0527,
+      "p_embedding_logreg": 0.5711,
+      "p_embedding_knn": 0.3211,
+      "p_hybrid": 0.2588,
+      "text_preview": "শুনছি, এই ব্যক্তিরা নাকি আওয়ামী লীগের রাজনীতির সঙ্গে সম্পৃক্ত। যদি সেই তথ্য সত্য হয়ে থাকে, তাহলে প্র"
+    },
+    {
+      "index": 15,
+      "id": "8b9d3b0232b76cdb451c7217f2a661bb32819b83c6753d51b1912d11dde9991a",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": true,
+      "prior_semantic": "likely_problem",
+      "p_selected": 0.2184,
+      "p_word_char": 0.1766,
+      "p_embedding_logreg": 0.1297,
+      "p_embedding_knn": 0.2937,
+      "p_hybrid": 0.2006,
+      "text_preview": "একটি wallet হারিয়ে গিয়েছে আসসালামু আলাইকুম। আজকে আমার ফ্রেন্ড( ফিমেল) দেড়টার বাসে সিট রাখার জন্য "
+    },
+    {
+      "index": 16,
+      "id": "caeeb62f548ff36bfe3f0c286316e12ef0f1462d208b17bf66292e268d0c0e60",
+      "is_problem": false,
+      "category": null,
+      "confidence": "low",
+      "needs_review": true,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0041,
+      "p_word_char": 0.015,
+      "p_embedding_logreg": 0.0221,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.0077,
+      "text_preview": "The autumn leaves are about to fall, yet justice remains unserved for Maysha Musferat!"
+    },
+    {
+      "index": 17,
+      "id": "4306369e9b4df0cf6ab51b02314d96c3c31ac43262c6df3c482358c31ba34546",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": true,
+      "prior_semantic": "likely_problem",
+      "p_selected": 0.0029,
+      "p_word_char": 0.006,
+      "p_embedding_logreg": 0.49,
+      "p_embedding_knn": 0.4287,
+      "p_hybrid": 0.1003,
+      "text_preview": "হাদীসের আলোকে মানসিক চাপ ব্যবস্থাপনা ও প্রশান্তি বিষয়ক সেমিনার অনুষ্ঠিত আন্তর্জাতিক ইসলামি বিশ্ববিদ্"
+    },
+    {
+      "index": 18,
+      "id": "ba7287ccaede3ffd7f7d1c17b677ef0f83542afd06fa91c5eb610dd07fccd396",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0238,
+      "p_word_char": 0.0226,
+      "p_embedding_logreg": 0.2376,
+      "p_embedding_knn": 0.1043,
+      "p_hybrid": 0.0666,
+      "text_preview": "Congratulations to all newly selected CCE students! Welcome to CCE ."
+    },
+    {
+      "index": 19,
+      "id": "147a4b016e8e7f067223fbbef5b81325b0021eace2b9b622cc500d564cdf96d3",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": true,
+      "prior_semantic": "likely_problem",
+      "p_selected": 0.0061,
+      "p_word_char": 0.0129,
+      "p_embedding_logreg": 0.4209,
+      "p_embedding_knn": 0.392,
+      "p_hybrid": 0.089,
+      "text_preview": "ইন্টার-সেমিস্টার ক্রিকেট টুর্নামেন্ট ২০২৬-এর পর্দা নামল উৎসাহ-উদ্দীপনা, প্রতিদ্বন্দ্বিতা ও রোমাঞ্চকর"
+    },
+    {
+      "index": 20,
+      "id": "a68257183254bbf9ca61f9926e993af10ebdc8e64531fc85be2dbadc680a7671",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.1482,
+      "p_word_char": 0.1524,
+      "p_embedding_logreg": 0.2927,
+      "p_embedding_knn": 0.3823,
+      "p_hybrid": 0.1771,
+      "text_preview": "IIUCian সকল লেখক-লেখিকা দের দৃষ্টি আকর্ষণ করছি! আসছে আগামী রবি-সোমবার দুইদিন ধরে অনুষ্ঠিত হতে যাচ্ছে"
+    },
+    {
+      "index": 21,
+      "id": "954ed5a11db83a9d29dabb3cb6973e98689a3113dc5265528c99720d23e20afe",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0132,
+      "p_word_char": 0.0208,
+      "p_embedding_logreg": 0.1942,
+      "p_embedding_knn": 0.1843,
+      "p_hybrid": 0.0494,
+      "text_preview": "Results of Admission Test of Bachelor Programs, Spring -2027"
+    },
+    {
+      "index": 22,
+      "id": "722ffad02e1c76d04be8761ce39d8779f77d95e7c31b0bfd1de46a8ac70823b2",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0116,
+      "p_word_char": 0.0242,
+      "p_embedding_logreg": 0.0159,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.0125,
+      "text_preview": "Outstanding IIUC Transport App (V 2.0)"
+    },
+    {
+      "index": 23,
+      "id": "d4649b2edd0bb6b9cd80429a663f4f23d4e1d0fed8c72e5ec2798624c48e2503",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0061,
+      "p_word_char": 0.0075,
+      "p_embedding_logreg": 0.0579,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.0165,
+      "text_preview": "A NEW CHAPTER OF LEADERSHIP A Warm Welcome to Dr. Md. Mahmudul Hassan Sir New Chairman Department of"
+    },
+    {
+      "index": 24,
+      "id": "9437d9b5fe6cf814496cf61a28a6ba721df5a971f0df2aee83295af9860cb8b6",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0186,
+      "p_word_char": 0.0175,
+      "p_embedding_logreg": 0.0476,
+      "p_embedding_knn": 0.5064,
+      "p_hybrid": 0.0244,
+      "text_preview": "অভিনন্দন ড. মুহাম্মদ মাহমুদুল হাসান স্যার, নবনিযুক্ত চেয়ারম্যান আরবি ভাষা ও সাহিত্য বিভাগ।"
+    },
+    {
+      "index": 25,
+      "id": "2d173bff507981e69ac2c48559ce9e79bcca4473ea672736ebc5c94478b1c588",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "likely_problem",
+      "p_selected": 0.0306,
+      "p_word_char": 0.0231,
+      "p_embedding_logreg": 0.0048,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.0254,
+      "text_preview": "The most attractive and classic bus in our IIUC fleet."
+    },
+    {
+      "index": 26,
+      "id": "30189a29d104aaa4c812d3f9c572fa27aabe7dfeac775b63623810ca1c0d1ef1",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0055,
+      "p_word_char": 0.0056,
+      "p_embedding_logreg": 0.0084,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.0061,
+      "text_preview": "THE GRAND FINALE | A DAY TO REMEMBER! From the first ball to the final moment, relive every thrillin"
+    },
+    {
+      "index": 27,
+      "id": "481bceee1f5595a653e9311a30c1a29f98878fea146a63a3bf1b649dace8120e",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0148,
+      "p_word_char": 0.0274,
+      "p_embedding_logreg": 0.0352,
+      "p_embedding_knn": 0.0758,
+      "p_hybrid": 0.0189,
+      "text_preview": "আজ সায়েন্সেস অব হাদীস অ্যান্ড ইসলামিক স্টাডিজ (SHIS) বিভাগের ভর্তি পরীক্ষা উপলক্ষে ভর্তি পরীক্ষার্থী"
+    },
+    {
+      "index": 28,
+      "id": "5a99ae3ab5a21b3c745b665481589a7afedfc7c42cce5b882212e6bab5b51b8d",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0141,
+      "p_word_char": 0.0114,
+      "p_embedding_logreg": 0.0071,
+      "p_embedding_knn": 0.0128,
+      "p_hybrid": 0.0127,
+      "text_preview": "winter vibes at IIUC"
+    },
+    {
+      "index": 29,
+      "id": "06ab290f4c903cda3bcd6b3307195d3dc59a3c787ed065486398a29c806f4f51",
+      "is_problem": false,
+      "category": null,
+      "confidence": "medium",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.3468,
+      "p_word_char": 0.1708,
+      "p_embedding_logreg": 0.2657,
+      "p_embedding_knn": 0.1799,
+      "p_hybrid": 0.3306,
+      "text_preview": "একবিংশ শতাব্দীর আজাদীর লড়াইয়ের মহাকাব্য শহীদ Osman Hadi - ওসমান হাদি প্রথম শাহাদাত বার্ষিকী আসন্ন ১৮"
+    },
+    {
+      "index": 30,
+      "id": "dfcd9a621f13d00d8ea590e009803a5fd983cc2afca6c0fd39cf7ef62b831431",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0094,
+      "p_word_char": 0.0083,
+      "p_embedding_logreg": 0.0845,
+      "p_embedding_knn": 0.2106,
+      "p_hybrid": 0.0244,
+      "text_preview": "Admission Test – Spring 2027 The seating arrangement for male & female candidates has been published"
+    },
+    {
+      "index": 31,
+      "id": "628f3c555d8aca3b6096362c8493097371fe52ad38bd24752bd4af041ee7825f",
+      "is_problem": true,
+      "category": "Transportation",
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "likely_problem",
+      "p_selected": 0.4334,
+      "p_word_char": 0.323,
+      "p_embedding_logreg": 0.9726,
+      "p_embedding_knn": 0.7406,
+      "p_hybrid": 0.5412,
+      "text_preview": "Chorni sb ki iiuc te? Fltu meye sb .uthsob theke kine jst pore dekhchi bus theke namar time e niye n"
+    },
+    {
+      "index": 32,
+      "id": "665a23de0d820775515c79378bc638b54ec89dd48484b1bb01d173bb11c605e0",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": true,
+      "prior_semantic": "likely_problem",
+      "p_selected": 0.2218,
+      "p_word_char": 0.3309,
+      "p_embedding_logreg": 0.2174,
+      "p_embedding_knn": 0.1797,
+      "p_hybrid": 0.221,
+      "text_preview": "আজকে লাইব্রেরীতে সামান্য কিছু টাকা পাওয়া গেছে। যদি কারো টাকা হারিয়ে থাকে কমেন্ট করুন। অনুগ্রহ করে "
+    },
+    {
+      "index": 33,
+      "id": "e7e132bce04314d839bdb1b8f85ce1bec57f4b8cba005310152f300b1fd93666",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": true,
+      "prior_semantic": "likely_problem",
+      "p_selected": 0.0072,
+      "p_word_char": 0.0125,
+      "p_embedding_logreg": 0.1601,
+      "p_embedding_knn": 0.1649,
+      "p_hybrid": 0.0377,
+      "text_preview": "23/11/26 ইবি ডিপার্টমেন্টের ঐদিকে একটা Neckband পাওয়া গেছে। উপযুক্ত প্রমাণ নিয়ে যোগাযোগ করার অনুরোধ "
+    },
+    {
+      "index": 34,
+      "id": "5a7b3d801b2da927d4ec46ace92c933c640a218e612115cf6d8f8e2d9868cb2a",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.2136,
+      "p_word_char": 0.2078,
+      "p_embedding_logreg": 0.1605,
+      "p_embedding_knn": 0.1185,
+      "p_hybrid": 0.203,
+      "text_preview": "আসসালামুয়ালাইকুম। IIUC Law ডিপার্টমেন্ট এর কোনো সিনিয়র ভাই কি চট্রগ্রাম কোর্ট বিল্ডিং এ জব করেন এমন "
+    },
+    {
+      "index": 35,
+      "id": "83fd743c05facc6ecf6c7435f18b127b6249f54eb7726d51540517a25e202fd1",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0061,
+      "p_word_char": 0.0076,
+      "p_embedding_logreg": 0.1143,
+      "p_embedding_knn": 0.0563,
+      "p_hybrid": 0.0278,
+      "text_preview": "INTER-SEMESTER CRICKET TOURNAMENT 2026 আজ মাঠে নামছে ছয়টি দল! UPCOMING MATCH SCHEDULE | 28 NOVEMBER "
+    },
+    {
+      "index": 36,
+      "id": "ca866932bd14ba6582313dc6dd9ee0b042272d1b46b3c84c26fca793408bd9a2",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.1091,
+      "p_word_char": 0.1015,
+      "p_embedding_logreg": 0.4544,
+      "p_embedding_knn": 0.0588,
+      "p_hybrid": 0.1782,
+      "text_preview": "আলহামদুলিল্লাহ! পাঠকের সঙ্গে প্রতিচ্ছবির সম্পর্ককে আরও বিস্তৃত ও সমৃদ্ধ করতে আনুষ্ঠানিকভাবে উদ্বোধন "
+    },
+    {
+      "index": 37,
+      "id": "639328e644fd6b9efa3a014d2ec6f8f184e91cac339079cb27964f0b51f4fd0f",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0152,
+      "p_word_char": 0.0116,
+      "p_embedding_logreg": 0.047,
+      "p_embedding_knn": 0.195,
+      "p_hybrid": 0.0216,
+      "text_preview": "আন্তর্জাতিক ইসলামী বিশ্ববিদ্যালয় ভাষা সম্পর্কে বক্তব্য রাখেন ড: সলিমুল্লাহ খান নর্থ সাউথ ইউনিভার্সিট"
+    },
+    {
+      "index": 38,
+      "id": "311c87c82f48c1b75c4875aa253d464fc1794fcfd69e1a4a4190cfb3f45f9a0b",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0171,
+      "p_word_char": 0.0088,
+      "p_embedding_logreg": 0.0116,
+      "p_embedding_knn": 0.1425,
+      "p_hybrid": 0.016,
+      "text_preview": "FAHIIUC 2026 2nd International conference International Islamic University Chittagong See less"
+    },
+    {
+      "index": 39,
+      "id": "2bf585cccf49303669f9ea9db5f401fc20c4d0fb2569f065451596359f84eb64",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0048,
+      "p_word_char": 0.008,
+      "p_embedding_logreg": 0.0079,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.0054,
+      "text_preview": "The New IIUC Central Football Team"
+    },
+    {
+      "index": 40,
+      "id": "9f22d0e7fdf4cea6c2d52952b7447e780865448280f5b0f89b5fd79b529a07c0",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0127,
+      "p_word_char": 0.0112,
+      "p_embedding_logreg": 0.0086,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.0119,
+      "text_preview": "Professor Dr. Muhammad Ali Azadi Sir. 2nd International Conference iiuc"
+    },
+    {
+      "index": 41,
+      "id": "fdb778a302427f68736fab8d4c9e4589c2d49db9c160008e2771c533203dd78b",
+      "is_problem": true,
+      "category": "Transportation",
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.4715,
+      "p_word_char": 0.3357,
+      "p_embedding_logreg": 0.2591,
+      "p_embedding_knn": 0.4633,
+      "p_hybrid": 0.429,
+      "text_preview": "মানুষ যতই উচ্চশিক্ষিত এবং মর্ডান হয়ে যাক না কেন। কিন্তু তাদের মধ্যে বংশের কোনো না কোন গুণ থেকে যায়"
+    },
+    {
+      "index": 42,
+      "id": "dc55ba2d20e322bcd4c6999440b6ea1163800582256addc0d70411b37d8354b2",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.5536,
+      "p_word_char": 0.2496,
+      "p_embedding_logreg": 0.0078,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.4444,
+      "text_preview": "Aj dupur 1:40-er dike bus stand-e ei AirPods-ta pawa geche."
+    },
+    {
+      "index": 43,
+      "id": "39b49d061da226b13308d31ce6420c600f79acc5a0cdbc45d2debfaa1a8afc5a",
+      "is_problem": false,
+      "category": null,
+      "confidence": "low",
+      "needs_review": true,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0523,
+      "p_word_char": 0.025,
+      "p_embedding_logreg": 0.3539,
+      "p_embedding_knn": 0.0945,
+      "p_hybrid": 0.1126,
+      "text_preview": "payment notice"
+    },
+    {
+      "index": 44,
+      "id": "3248fa2089734390e281e08bb34d751d41e72b39af6b3181c59d72aa3847f8e1",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0057,
+      "p_word_char": 0.0071,
+      "p_embedding_logreg": 0.0852,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.0216,
+      "text_preview": "INTER-SEMESTER CRICKET TOURNAMENT 2026 সায়েন্সেস অব হাদীস অ্যান্ড ইসলামিক স্টাডিজ বিভাগের সম্মানিত চ"
+    },
+    {
+      "index": 45,
+      "id": "4e69de72aa82f6fde1e4baa4dfe98888509f6998c13bbe449df95a7a9ed5bc1a",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": true,
+      "prior_semantic": "likely_problem",
+      "p_selected": 0.2168,
+      "p_word_char": 0.1424,
+      "p_embedding_logreg": 0.0052,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.1744,
+      "text_preview": "আসসালামু আলাইকুম। আজকে সকালে ১১:৩০ এ, লাস্ট বড়পুলের বাসে, আমার এই ওয়ালেট টা হারিয়ে ফেলেছি। কোনো আ"
+    },
+    {
+      "index": 46,
+      "id": "ae93671ff568732a91f3865ca07fbc18eeb5e1fd86e51bc1b324ea13c51bc487",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0034,
+      "p_word_char": 0.0077,
+      "p_embedding_logreg": 0.0026,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.0033,
+      "text_preview": "𝐒𝐔𝐅𝐈𝐘𝐀𝐍𝐀 𝐒𝐇𝐀𝐀𝐌 𝟐𝟎𝟐𝟔 𝐈𝐒 𝐂𝐎𝐌𝐈𝐍𝐆! An exclusive evening for the Departments of "
+    },
+    {
+      "index": 47,
+      "id": "b9d2841a0d1d7b29e067f10d40815427a04f83ac4496a0bf473b25910c98a060",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0075,
+      "p_word_char": 0.0108,
+      "p_embedding_logreg": 0.0088,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.0077,
+      "text_preview": "𝐑𝐄𝐆𝐈𝐒𝐓𝐑𝐀𝐓𝐈𝐎𝐍 𝐈𝐒 𝐎𝐏𝐄𝐍! Calling all students of 𝐁𝐁𝐀 & 𝐅𝐢𝐧𝐚𝐧𝐜𝐞, 𝐈𝐈𝐔𝐂! B"
+    },
+    {
+      "index": 48,
+      "id": "bde87c9ce069cbb73351cd319801086326baf00744998c95d9d2850226b6d647",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0023,
+      "p_word_char": 0.0044,
+      "p_embedding_logreg": 0.0136,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.0045,
+      "text_preview": "Get ready for an exciting clash as the Inter-Semester Cricket Tournament 2026 INTIFADA WARRIORS (5th"
+    },
+    {
+      "index": 49,
+      "id": "eedb58b09f453ff2f88c2c9875a4c0a19d324d82d647b1504fdb39316e492cbf",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0111,
+      "p_word_char": 0.0453,
+      "p_embedding_logreg": 0.1701,
+      "p_embedding_knn": 0.1409,
+      "p_hybrid": 0.0429,
+      "text_preview": "Times have changed. Skill is the new degree. University students in Bangladesh: join AI Navigator by"
+    },
+    {
+      "index": 50,
+      "id": "fa662dc340bc45c22e6ad075219ccfc7cfc605c15d4e842e2b054d2ef00e6c8c",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0113,
+      "p_word_char": 0.0085,
+      "p_embedding_logreg": 0.0244,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.0139,
+      "text_preview": "Winter X IIUC 11.11.2023"
+    },
+    {
+      "index": 51,
+      "id": "b44f8e922b509e1600ce828512e8c200d32b438293dbd335d88b3c792fb6a109",
+      "is_problem": false,
+      "category": null,
+      "confidence": "medium",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0714,
+      "p_word_char": 0.0578,
+      "p_embedding_logreg": 0.003,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.0577,
+      "text_preview": "লিংক রোডে, হঠাৎ সাদা কারের ভুল টার্নিং এর কারণে বাইকের সাথে বাসের সংঘর্ষ, তবে ১২ নাম্বার বাসের ড্রাই"
+    },
+    {
+      "index": 52,
+      "id": "980f819205c798d3159e30fdd1f45ba3b7f0929fb817fbe29bcef47bf2e7b4d4",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": true,
+      "prior_semantic": "likely_problem",
+      "p_selected": 0.005,
+      "p_word_char": 0.0089,
+      "p_embedding_logreg": 0.9236,
+      "p_embedding_knn": 0.5422,
+      "p_hybrid": 0.1887,
+      "text_preview": "Celebrating the Harvest, Embracing Our Heritage! We are super excited to announce that Protecti Coat"
+    },
+    {
+      "index": 53,
+      "id": "ac1b7fb6737aa0a89d286f67a3d4513d99a47908ed0c61438c091bb118f76080",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.1019,
+      "p_word_char": 0.3117,
+      "p_embedding_logreg": 0.0738,
+      "p_embedding_knn": 0.1115,
+      "p_hybrid": 0.0963,
+      "text_preview": "বিশ্ববিদ্যালয়ে আসা যাওয়ায় আনুমানিক ২ ঘণ্টা সময় প্রতিদিনই ব্যয় হয়। অনেকের ক্ষেত্রে এই সময়টা একটু কম ব"
+    },
+    {
+      "index": 54,
+      "id": "e3f258693e49f745a90277e07850041229c080d27351eccbc035dd4c99d1bffa",
+      "is_problem": true,
+      "category": "IT infrastructure",
+      "confidence": "medium",
+      "needs_review": true,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.1532,
+      "p_word_char": 0.0865,
+      "p_embedding_logreg": 0.0031,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.1232,
+      "text_preview": "ওয়েব সাইট থেকে বিকাশ এর মাধ্যমে পেমেন্ট করা কি সক্রিয় হয়েছে। কেউ কি করেছেন। একটু জানতে পারলে খুশি হব"
+    },
+    {
+      "index": 55,
+      "id": "8d2f988e7ba3bd8fd732b3ecc999ddbac853a78a1e6b4a94bbabafd43fa165fa",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0138,
+      "p_word_char": 0.0422,
+      "p_embedding_logreg": 0.0772,
+      "p_embedding_knn": 0.0381,
+      "p_hybrid": 0.0265,
+      "text_preview": "২৩ নভেম্বর, সোমবার IIUC সাংস্কৃতিক প্রতিযোগিতা ' ২০২৬-এর তৃতীয় দিন। ছাত্রদের ইভেন্ট: 'মরমী গান বা ফ"
+    },
+    {
+      "index": 56,
+      "id": "9596e743e4c9e2d901e0a600e6a8200b9c82c67501bc1287edff5b618e14203c",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0211,
+      "p_word_char": 0.0071,
+      "p_embedding_logreg": 0.0066,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.0182,
+      "text_preview": "PROVOST AWARD CEREMONY 2026 Celebrating Academic Excellence and Inspiring Achievement Organized by: "
+    },
+    {
+      "index": 57,
+      "id": "2258acb64b28e9305064fcb141626227ab54cd5743ceeb58f41a5a2c4ed2461d",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0118,
+      "p_word_char": 0.017,
+      "p_embedding_logreg": 0.0097,
+      "p_embedding_knn": 0.0123,
+      "p_hybrid": 0.0114,
+      "text_preview": "November Rain x IIUC"
+    },
+    {
+      "index": 58,
+      "id": "36d660624feaa81e0e2bbcedc7f61e3570253915860475f2e6f56762ca7eaecd",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0035,
+      "p_word_char": 0.0116,
+      "p_embedding_logreg": 0.0802,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.0189,
+      "text_preview": "Heartiest congratulations to Md Tahmid Bin Towhid, an alumnus of the Department of Computer & Commun"
+    },
+    {
+      "index": 59,
+      "id": "539c28ac3bc0b3be7821f68b6a2d564dffbdc94c5b80fa8c8e75c27137c823f6",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": true,
+      "prior_semantic": "likely_problem",
+      "p_selected": 0.0647,
+      "p_word_char": 0.0891,
+      "p_embedding_logreg": 0.2701,
+      "p_embedding_knn": 0.1818,
+      "p_hybrid": 0.1058,
+      "text_preview": "আসসালামু আলাইকুম। আজকে সকালে বহদ্দারহাট টু ভার্সিটি মেইল বাসে একটি মানিব্যাগ পাওয়া গেছে। উপযুক্ত প্র"
+    },
+    {
+      "index": 60,
+      "id": "ed3d03f84776cfdd4b3b9684503da2bf35725796a5697aba166e2655a9869935",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.347,
+      "p_word_char": 0.2068,
+      "p_embedding_logreg": 0.74,
+      "p_embedding_knn": 0.3848,
+      "p_hybrid": 0.4256,
+      "text_preview": "আসসালামু আলাইকুম। নবান্ন উৎসবে স্টল বুক করার সময় কী শেষ? সময় থাকলে কীভাবে করতে হবে? কোনো বোনের স্টলে"
+    },
+    {
+      "index": 61,
+      "id": "be317e26bc4529ebba89dda5417c2455db69ae82333a790109b2fbeb2c786844",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.1921,
+      "p_word_char": 0.1476,
+      "p_embedding_logreg": 0.5985,
+      "p_embedding_knn": 0.2094,
+      "p_hybrid": 0.2734,
+      "text_preview": "আজকে ১:৪০ এর বাসে বহদ্দারহাটগামী সাদা রঙের শুভ (Shuvo) বাসে আমার ব্যাগটি রেখে যাই।বাস ছাড়ার সময় এসে "
+    },
+    {
+      "index": 62,
+      "id": "f053243896afdd49fb95203a46f2be7889d5d8484ad07ea4c26f0f77d6ad8096",
+      "is_problem": true,
+      "category": "Administration",
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.665,
+      "p_word_char": 0.7989,
+      "p_embedding_logreg": 0.5613,
+      "p_embedding_knn": 0.3996,
+      "p_hybrid": 0.6443,
+      "text_preview": "আপডেট: চেয়ারম্যান স্যার এর সাথে কথা হয়েছে। তিনি আশ্বাস দিয়েছেন যে এ বিষয়ে ব্যবস্থা নেওয়া হচ্ছে।"
+    },
+    {
+      "index": 63,
+      "id": "b87d074d53143ef61a2390a396e6cdfe462ea05c2395fcf4b5ecc95bc5825654",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0063,
+      "p_word_char": 0.0335,
+      "p_embedding_logreg": 0.0015,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.0053,
+      "text_preview": "A Tribute to Our Sister Maysha Musferat : Adibul Islam ( IIUC Photography Society) See less"
+    },
+    {
+      "index": 64,
+      "id": "d7cde5746ea86e468185b686aec3e70656617b93669a3d28a7fb0d2a74ab5b5f",
+      "is_problem": true,
+      "category": "Administration",
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.8056,
+      "p_word_char": 0.7464,
+      "p_embedding_logreg": 0.6377,
+      "p_embedding_knn": 0.361,
+      "p_hybrid": 0.772,
+      "text_preview": "আচ্ছা আমরা কি শিক্ষিত আমরা কি এতো কষ্ট করে এখানে বিদ্যা অর্জন করতে এসেছি নাকি বিদ্যাকে কবর দিতে এসেছ"
+    },
+    {
+      "index": 65,
+      "id": "11ca1fb487092e3d383607260d053add969820cfe36228dc521f0a5d7b79743c",
+      "is_problem": true,
+      "category": "Administration",
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0902,
+      "p_word_char": 0.1503,
+      "p_embedding_logreg": 0.021,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.0763,
+      "text_preview": "4th ranked university IIUC-এর ANABIN Status এখনও H+ / H−. জার্মানির উচ্চশিক্ষার জন্য গুরুত্বপূর্ণ ডা"
+    },
+    {
+      "index": 66,
+      "id": "87e1a271c73bdab130431c4873f4bba90749bfccf73341887e0b24403f74fb1b",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.008,
+      "p_word_char": 0.0152,
+      "p_embedding_logreg": 0.0277,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.012,
+      "text_preview": "Team IIUC"
+    },
+    {
+      "index": 67,
+      "id": "e655c7bbad835ac23cce0191b161ef5c6df71e04573fb4c1b6cd8b531b626596",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0441,
+      "p_word_char": 0.0336,
+      "p_embedding_logreg": 0.2378,
+      "p_embedding_knn": 0.1789,
+      "p_hybrid": 0.0828,
+      "text_preview": "২৭ নম্বর বাসে কেউ ভুলবশত একটি ব্যাগ ফেলে গেছেন। ব্যাগটি ফিমেল হোস্টেল অফিসে জমা দেওয়া হয়েছে। প্রকৃত "
+    },
+    {
+      "index": 68,
+      "id": "1e5adf683d83770c914151abbe3196c5b35dfb722d04d469d14f9fd285efc7a0",
+      "is_problem": true,
+      "category": "Administration",
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.1109,
+      "p_word_char": 0.2753,
+      "p_embedding_logreg": 0.0018,
+      "p_embedding_knn": 0.0386,
+      "p_hybrid": 0.0891,
+      "text_preview": "𝐄𝐯𝐞𝐫𝐲 𝐄𝐧𝐝𝐢𝐧𝐠 𝐜𝐚𝐧 𝐛𝐞 𝐚 𝐁𝐞𝐠𝐢𝐧𝐧𝐢𝐧𝐠 Well done IIUC FC Runners up মাইসার মর্মান"
+    },
+    {
+      "index": 69,
+      "id": "5b4535bdd79ff9cd7894fcc2779dc3ee7c819a557555a7289dc286263be589e0",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.049,
+      "p_word_char": 0.0432,
+      "p_embedding_logreg": 0.007,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.0406,
+      "text_preview": "Crowd"
+    },
+    {
+      "index": 70,
+      "id": "d991077585afedc24cfd7bcf986984f4b086b56334d2b04ffbf3b9642f7565b0",
+      "is_problem": false,
+      "category": null,
+      "confidence": "low",
+      "needs_review": true,
+      "prior_keyword": false,
+      "prior_semantic": "likely_problem",
+      "p_selected": 0.0421,
+      "p_word_char": 0.0453,
+      "p_embedding_logreg": 0.1709,
+      "p_embedding_knn": 0.1958,
+      "p_hybrid": 0.0679,
+      "text_preview": "No context..."
+    },
+    {
+      "index": 71,
+      "id": "e6fa833e5a6d35572604e5b29b4726a362698ddb0cbbcae5eddc00cfc9f4070c",
+      "is_problem": true,
+      "category": "Administration",
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": true,
+      "prior_semantic": "likely_problem",
+      "p_selected": 0.8406,
+      "p_word_char": 0.7161,
+      "p_embedding_logreg": 0.9635,
+      "p_embedding_knn": 0.7119,
+      "p_hybrid": 0.8652,
+      "text_preview": "Ei notice shomporke obogoto chilam na ,, Ajke Jkhn male campus e jai gate e dhukte dilo na reason ji"
+    },
+    {
+      "index": 72,
+      "id": "7f59e76866230deec6d57db546090d37bc7f8d0c6f98e70449697ae67de3e3ba",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "likely_problem",
+      "p_selected": 0.0151,
+      "p_word_char": 0.031,
+      "p_embedding_logreg": 0.24,
+      "p_embedding_knn": 0.1821,
+      "p_hybrid": 0.0601,
+      "text_preview": "I’m looking for a little help since this group has people from different parts of Chittagong. I’m lo"
+    },
+    {
+      "index": 73,
+      "id": "61d45647d8266a2b22895e9701fb064d61d4e34d21cf55efcdb03d4d85c56980",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "likely_problem",
+      "p_selected": 0.0124,
+      "p_word_char": 0.0205,
+      "p_embedding_logreg": 0.0413,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.0181,
+      "text_preview": "Update- Halftime [IIUC 0-0 Southern]"
+    },
+    {
+      "index": 74,
+      "id": "c2a63de1eb9e545e34d1d772ac9bbd5b44f95566da27a095e865ed0d7829a432",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0039,
+      "p_word_char": 0.0119,
+      "p_embedding_logreg": 0.0796,
+      "p_embedding_knn": 0.0351,
+      "p_hybrid": 0.019,
+      "text_preview": "The wave of supporters is like a droplet of water into the the sea"
+    },
+    {
+      "index": 75,
+      "id": "d2b209f567f02f094aba2e2d3b6f449b181d920a64b4a48b9985e96d66137fd6",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.2584,
+      "p_word_char": 0.1929,
+      "p_embedding_logreg": 0.2495,
+      "p_embedding_knn": 0.1785,
+      "p_hybrid": 0.2566,
+      "text_preview": "হযরত উসমান (রা.) হলে ইনডোর গেমস কার্যক্রমের শুভ উদ্বোধন আন্তর্জাতিক ইসলামি বিশ্ববিদ্যালয় চট্টগ্রামের"
+    },
+    {
+      "index": 76,
+      "id": "9d4c43a77927a9a7e1c9668efb49e41f9a2cd6c315f3cde8cab68cdb869a1310",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0508,
+      "p_word_char": 0.0292,
+      "p_embedding_logreg": 0.0527,
+      "p_embedding_knn": 0.1301,
+      "p_hybrid": 0.0512,
+      "text_preview": "\"Chasing sunlight, collecting greenery.\""
+    },
+    {
+      "index": 77,
+      "id": "d408cd49685892fe36e63fd29b8da892b9bb8c29f7cb07f8f0054338d7e30f04",
+      "is_problem": true,
+      "category": "Administration",
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": true,
+      "prior_semantic": "likely_problem",
+      "p_selected": 0.2999,
+      "p_word_char": 0.4065,
+      "p_embedding_logreg": 0.6631,
+      "p_embedding_knn": 0.3204,
+      "p_hybrid": 0.3726,
+      "text_preview": "আমরা ছেলে ও মেয়ে—উভয় শিক্ষার্থীই সমান টিউশন ফি দিই। তাহলে সুযোগ-সুবিধার ক্ষেত্রে এত বৈষম্য কেন? আম"
+    },
+    {
+      "index": 78,
+      "id": "b85af5a370bac441ae00848bdffee8d8af4aa46d8e9765bcfc25ec2968961275",
+      "is_problem": false,
+      "category": null,
+      "confidence": "medium",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.6788,
+      "p_word_char": 0.4454,
+      "p_embedding_logreg": 0.8691,
+      "p_embedding_knn": 0.6421,
+      "p_hybrid": 0.7168,
+      "text_preview": "মনে আছে ❝৩রা নভেম্বর মাইশা মুশফিরাত নামক একটা মেয়ে যে মারা গিয়েছিলো?❞ মনে আছে? যে পথ দিয়ে আপনি আমি আ"
+    },
+    {
+      "index": 79,
+      "id": "e82161de15cea1900660d52b6fe3bfaae7cb6ca65799aa087f0d53ddfb593aa4",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0049,
+      "p_word_char": 0.0188,
+      "p_embedding_logreg": 0.011,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.0061,
+      "text_preview": "Alhamdulillah Celebrating our journey to the final with our Honourable Pro-Vice Chancellor, Sir!!!"
+    },
+    {
+      "index": 80,
+      "id": "2e1f4a0147b7845a0c977fb55088eb9c1ad7b8f9be46e8f949146888bd63400a",
+      "is_problem": true,
+      "category": "Administration",
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.8841,
+      "p_word_char": 0.6902,
+      "p_embedding_logreg": 0.7589,
+      "p_embedding_knn": 0.498,
+      "p_hybrid": 0.859,
+      "text_preview": "Amar mone hoyna kono female student e break chara campus theke ber hoy, male campus a jawa holeo shu"
+    },
+    {
+      "index": 81,
+      "id": "b8927ac0fa1b6b4a8306dd5f8bb2ceb8a036c1a05ef15bef33d62a31447686c8",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0116,
+      "p_word_char": 0.0158,
+      "p_embedding_logreg": 0.0142,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.0121,
+      "text_preview": "IIUC PCIU | Semi-Final Penalties. Smoke. Scenes. M. A. Aziz Stadium, Chattogram"
+    },
+    {
+      "index": 82,
+      "id": "4aa4cd9b47c86bf41ebb1d8bce3b2454f492478f5f7b4126cb6c6ca2a80909c9",
+      "is_problem": true,
+      "category": "Financial",
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "likely_problem",
+      "p_selected": 0.647,
+      "p_word_char": 0.4263,
+      "p_embedding_logreg": 0.4801,
+      "p_embedding_knn": 0.0195,
+      "p_hybrid": 0.6136,
+      "text_preview": "আসসালামু আলাইকুম, আমার কিছু টাকা ডিও আছে, সার্টিফিকেট তুলার আগে টাকাটা দিয়ে দিতে চাই। প্যানেলো দেখলা"
+    },
+    {
+      "index": 83,
+      "id": "f99c1930c68d82434ac5a696d2b387f4b72a0086bcb646e606d9107c6fd90bdb",
+      "is_problem": true,
+      "category": "Academic",
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.1737,
+      "p_word_char": 0.0337,
+      "p_embedding_logreg": 0.3021,
+      "p_embedding_knn": 0.0185,
+      "p_hybrid": 0.1994,
+      "text_preview": "Pre registration 5 and 6 semester er (geed 3503 and ured 3604 )course gulo show hocche na kno ?"
+    },
+    {
+      "index": 84,
+      "id": "0c4683d417dd434a0e97683c68701a6dba7452e32fc4007b4acef8850e60b468",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.1263,
+      "p_word_char": 0.3066,
+      "p_embedding_logreg": 0.5994,
+      "p_embedding_knn": 0.3803,
+      "p_hybrid": 0.2209,
+      "text_preview": "সবুজ ক্যাম্পাসের নীল আকাশ: সৃষ্টিকর্তার অপার মহিমার এক নিদর্শন ৮ ই নভেম্বর প্রতিদিনের মতোই ক্যাম্পাস"
+    },
+    {
+      "index": 85,
+      "id": "ad56b74b4ef52a5abadec4c3d44c9fc29eb9b80fd09ff1e441f90a6433b3ef5d",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.1744,
+      "p_word_char": 0.2656,
+      "p_embedding_logreg": 0.2764,
+      "p_embedding_knn": 0.2208,
+      "p_hybrid": 0.1948,
+      "text_preview": "দরুদ আগে পড়বেন নাকি ইস্তিগফার এই প্রসঙ্গে খুব সুন্দর একটা লিখা পড়েছিলাম.. “ইস্তিগফার হলো সাবানের মতো"
+    },
+    {
+      "index": 86,
+      "id": "f1df045b57b690b179e429a09fde39b45ebea5328f0afe3c8faa37e70c17b610",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0413,
+      "p_word_char": 0.03,
+      "p_embedding_logreg": 0.0514,
+      "p_embedding_knn": 0.1224,
+      "p_hybrid": 0.0434,
+      "text_preview": "Craziness at its peak More than just a game, it's an emotion"
+    },
+    {
+      "index": 87,
+      "id": "ff5067ddbe024029e12d9ffbdf9005194a32777e0f9b9c0f879614dd367d7a42",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0164,
+      "p_word_char": 0.0511,
+      "p_embedding_logreg": 0.1498,
+      "p_embedding_knn": 0.2985,
+      "p_hybrid": 0.0431,
+      "text_preview": "*আন্ত সেমিস্টার ক্রিকেট টুর্নামেন্ট ২০২৬* অত্যন্ত আনন্দের সঙ্গে জানাচ্ছে যে, আন্তঃসেমিস্টার ক্রিকেট "
+    },
+    {
+      "index": 88,
+      "id": "801f4e993bcfb215f4fbe75f7f27dbf6e3f1aa5689a84325fb632ca4e4dc3402",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0201,
+      "p_word_char": 0.0162,
+      "p_embedding_logreg": 0.0898,
+      "p_embedding_knn": 0.0965,
+      "p_hybrid": 0.0341,
+      "text_preview": "কুর'আনিক সায়েন্সেস এন্ড ইসলামিক স্টাডিজ বিভাগে স্প্রীং-২৭ সেশনে ভর্তি চলছে... আবেদনের শেষ তারিখ: ২০ "
+    },
+    {
+      "index": 89,
+      "id": "f970ac5c946b7432a30af3bae0f18d1ca7e0055930b687ecf4d200333b8441c4",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0156,
+      "p_word_char": 0.0215,
+      "p_embedding_logreg": 0.5509,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.1227,
+      "text_preview": "Team IIUC is geared up for another victory against Premier University!!! Guess the score...."
+    },
+    {
+      "index": 90,
+      "id": "49ebf793f899922e4083eff8e1923cd3efdcef84382b71cd3cb16a97cce6f717",
+      "is_problem": false,
+      "category": null,
+      "confidence": "high",
+      "needs_review": false,
+      "prior_keyword": false,
+      "prior_semantic": "uncertain",
+      "p_selected": 0.0028,
+      "p_word_char": 0.0036,
+      "p_embedding_logreg": 0.0006,
+      "p_embedding_knn": 0,
+      "p_hybrid": 0.0024,
+      "text_preview": "The 𝐈𝐈𝐔𝐂 𝐇𝐚𝐝𝐢𝐭𝐡 𝐂𝐥𝐮𝐛 extends its heartfelt 𝐂𝐨𝐧𝐠𝐫𝐚𝐭𝐮𝐥𝐚𝐭𝐢𝐨𝐧𝐬 and warm flo"
+    }
+  ]
+}

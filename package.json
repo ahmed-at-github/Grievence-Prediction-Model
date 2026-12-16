@@ -1,0 +1,21 @@
+{
+  "name": "grievance-screener",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Provisional two-stage grievance screening and multi-label category suggestions for IIUC community posts.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "label:check": "node bin/check-data.mjs",
+    "eval": "node bin/train.mjs --eval-only",
+    "train": "node bin/train.mjs",
+    "predict": "node bin/predict.mjs",
+    "serve": "node bin/serve.mjs",
+    "test": "node --test test/pipeline.test.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.7.6"
+  }
+}

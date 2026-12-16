@@ -1,0 +1,223 @@
+{
+  "generated_at": "2026-12-15T17:40:03.203Z",
+  "source_sha256": "9c5942299825cc4377957c881950e5748d94cb159f941f757941d67714b05229",
+  "method": "nested grouped 5-fold evaluation; 2-fold inner screening selection",
+  "rows": 306,
+  "positives": 82,
+  "negatives": 224,
+  "independent_groups": 298,
+  "classes": [
+    "Academic",
+    "Administration",
+    "Financial",
+    "IT Division",
+    "Proctorial",
+    "Transportation"
+  ],
+  "eligible_classes": [
+    "Academic",
+    "Administration",
+    "Financial",
+    "Proctorial",
+    "Transportation"
+  ],
+  "manual_review_classes": [
+    "IT Division"
+  ],
+  "folds": [
+    {
+      "fold": 1,
+      "train_rows": 242,
+      "test_rows": 64,
+      "test_positives": 18,
+      "variant": {
+        "mode": "word",
+        "class_weighted": false
+      },
+      "threshold": 0.15,
+      "inner_f2": 0.7375
+    },
+    {
+      "fold": 2,
+      "train_rows": 244,
+      "test_rows": 62,
+      "test_positives": 16,
+      "variant": {
+        "mode": "word",
+        "class_weighted": true
+      },
+      "threshold": 0.2,
+      "inner_f2": 0.7635467980295566
+    },
+    {
+      "fold": 3,
+      "train_rows": 246,
+      "test_rows": 60,
+      "test_positives": 16,
+      "variant": {
+        "mode": "word",
+        "class_weighted": true
+      },
+      "threshold": 0.3,
+      "inner_f2": 0.793010752688172
+    },
+    {
+      "fold": 4,
+      "train_rows": 246,
+      "test_rows": 60,
+      "test_positives": 16,
+      "variant": {
+        "mode": "word+char",
+        "class_weighted": true
+      },
+      "threshold": 0.25,
+      "inner_f2": 0.7731958762886597
+    },
+    {
+      "fold": 5,
+      "train_rows": 246,
+      "test_rows": 60,
+      "test_positives": 16,
+      "variant": {
+        "mode": "word",
+        "class_weighted": true
+      },
+      "threshold": 0.25,
+      "inner_f2": 0.747422680412371
+    }
+  ],
+  "screening": {
+    "tp": 76,
+    "fp": 96,
+    "tn": 128,
+    "fn": 6,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.7491289198606272,
+    "precision": 0.4418604651162791,
+    "recall": 0.926829268292683,
+    "specificity": 0.5714285714285714,
+    "f1": 0.5984251968503937,
+    "roc_auc": 0.877177700348432,
+    "average_precision": 0.7347518371337043
+  },
+  "category_conditional_on_true_grievance": {
+    "exact_match_accuracy": 0.4634146341463415,
+    "micro_precision": 0.7093023255813954,
+    "micro_recall": 0.5304347826086957,
+    "micro_f1": 0.6069651741293534,
+    "macro_f1": 0.3033025662180512,
+    "per_class": [
+      {
+        "name": "Academic",
+        "support": 53,
+        "tp": 51,
+        "fp": 19,
+        "fn": 2,
+        "precision": 0.7285714285714285,
+        "recall": 0.9622641509433962,
+        "f1": 0.8292682926829268
+      },
+      {
+        "name": "Administration",
+        "support": 30,
+        "tp": 8,
+        "fp": 5,
+        "fn": 22,
+        "precision": 0.6153846153846154,
+        "recall": 0.26666666666666666,
+        "f1": 0.37209302325581395
+      },
+      {
+        "name": "Financial",
+        "support": 10,
+        "tp": 1,
+        "fp": 0,
+        "fn": 9,
+        "precision": 1,
+        "recall": 0.1,
+        "f1": 0.18181818181818182
+      },
+      {
+        "name": "Proctorial",
+        "support": 13,
+        "tp": 1,
+        "fp": 1,
+        "fn": 12,
+        "precision": 0.5,
+        "recall": 0.07692307692307693,
+        "f1": 0.13333333333333336
+      },
+      {
+        "name": "Transportation",
+        "support": 9,
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0
+      }
+    ]
+  },
+  "category_end_to_end_on_true_grievance": {
+    "exact_match_accuracy": 0.4268292682926829,
+    "micro_precision": 0.7,
+    "micro_recall": 0.48695652173913045,
+    "micro_f1": 0.5743589743589743,
+    "macro_f1": 0.2947138649464231,
+    "per_class": [
+      {
+        "name": "Academic",
+        "support": 53,
+        "tp": 46,
+        "fp": 18,
+        "fn": 7,
+        "precision": 0.71875,
+        "recall": 0.8679245283018868,
+        "f1": 0.7863247863247864
+      },
+      {
+        "name": "Administration",
+        "support": 30,
+        "tp": 8,
+        "fp": 5,
+        "fn": 22,
+        "precision": 0.6153846153846154,
+        "recall": 0.26666666666666666,
+        "f1": 0.37209302325581395
+      },
+      {
+        "name": "Financial",
+        "support": 10,
+        "tp": 1,
+        "fp": 0,
+        "fn": 9,
+        "precision": 1,
+        "recall": 0.1,
+        "f1": 0.18181818181818182
+      },
+      {
+        "name": "Proctorial",
+        "support": 13,
+        "tp": 1,
+        "fp": 1,
+        "fn": 12,
+        "precision": 0.5,
+        "recall": 0.07692307692307693,
+        "f1": 0.13333333333333336
+      },
+      {
+        "name": "Transportation",
+        "support": 9,
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0
+      }
+    ]
+  },
+  "false_positive_category_suggestions_on_negatives": 107,
+  "warning": "Scores measure agreement with source labels, which have not been independently human-reviewed."
+}
